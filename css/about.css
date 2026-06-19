@@ -1,0 +1,230 @@
+ * {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+  }
+ 
+  body {
+    font-family: Georgia, 'Times New Roman', serif;
+    background-color: #1a1a1a;
+  }
+ 
+  .table-section {
+    width: 100%;
+    padding: 80px 40px;
+    background-color: #1a1a1a;
+    position: relative;
+  }
+ 
+  /* CENTER VERTICAL LINE */
+  .timeline {
+    position: relative;
+    max-width: 1000px;
+    margin: 0 auto;
+  }
+ 
+  .timeline::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 50%;
+    width: 1px;
+    height: 100%;
+    background-color: #444;
+    transform: translateX(-50%);
+  }
+ 
+  /* SECTION LABEL (OUR EXPERIENCE / MORE RESTAURANTS OUTLET) */
+  .timeline-label {
+    display: block;
+    width: fit-content;
+    margin: 0 auto 50px;
+    background-color: #2a2a2a;
+    color: #ffffff;
+    font-size: 0.8rem;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    padding: 10px 20px;
+    position: relative;
+    z-index: 2;
+ 
+    opacity: 0;
+    transform: translateY(-15px);
+    animation: fadeDownLabel 0.7s ease-out forwards;
+    animation-timeline: view();
+    animation-range: entry 0% cover 30%;
+  }
+ 
+  .timeline-label:not(:first-child) {
+    margin-top: 60px;
+  }
+ 
+  @keyframes fadeDownLabel {
+    from { opacity: 0; transform: translateY(-15px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+ 
+  /* TIMELINE ROW */
+  .timeline-row {
+    display: flex;
+    align-items: center;
+    position: relative;
+    margin-bottom: 50px;
+  }
+ 
+  .timeline-row.left {
+    justify-content: flex-start;
+  }
+ 
+  .timeline-row.right {
+    justify-content: flex-end;
+  }
+ 
+  .timeline-content {
+    width: calc(50% - 50px);
+ 
+    opacity: 0;
+    animation: fadeInContent 0.8s ease-out forwards;
+    animation-timeline: view();
+    animation-range: entry 0% cover 35%;
+  }
+ 
+  .timeline-row.left .timeline-content {
+    text-align: right;
+    transform: translateX(-30px);
+  }
+ 
+  .timeline-row.right .timeline-content {
+    text-align: left;
+    transform: translateX(30px);
+  }
+ 
+  @keyframes fadeInContent {
+    from { opacity: 0; }
+    to   { opacity: 1; }
+  }
+ 
+  .timeline-content h3 {
+    color: #ffffff;
+    font-size: clamp(1.1rem, 1.8vw, 1.3rem);
+    font-weight: 400;
+    margin-bottom: 12px;
+    font-family: Georgia, 'Times New Roman', serif;
+  }
+ 
+  .timeline-content p {
+    color: #8a8a8a;
+    font-size: clamp(0.85rem, 1.2vw, 0.95rem);
+    line-height: 1.7;
+    font-family: Georgia, 'Times New Roman', serif;
+  }
+ 
+  /* CENTER DOT/ICON */
+  .timeline-dot {
+    position: absolute;
+    left: 50%;
+    transform: translateX(-50%) scale(0);
+    width: 36px;
+    height: 36px;
+    background-color: #b03a2e;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #ffffff;
+    font-size: 0.9rem;
+    z-index: 2;
+    flex-shrink: 0;
+ 
+    animation: popDot 0.5s ease-out forwards;
+    animation-timeline: view();
+    animation-range: entry 0% cover 30%;
+  }
+ 
+  @keyframes popDot {
+    from { transform: translateX(-50%) scale(0); }
+    to   { transform: translateX(-50%) scale(1); }
+  }
+ 
+  /* RESPONSIVE */
+  @media (max-width: 768px) {
+    .timeline::before {
+      left: 20px;
+    }
+ 
+    .timeline-row,
+    .timeline-row.left,
+    .timeline-row.right {
+      justify-content: flex-start;
+      padding-left: 55px;
+    }
+ 
+    .timeline-content,
+    .timeline-row.left .timeline-content,
+    .timeline-row.right .timeline-content {
+      width: 100%;
+      text-align: left;
+      transform: none;
+    }
+ 
+    .timeline-dot {
+      left: 20px;
+    }
+ 
+    .table-section {
+      padding: 60px 20px;
+    }
+ 
+    .timeline-label {
+      font-size: 0.7rem;
+      padding: 8px 16px;
+    }
+  }
+ 
+  @media (max-width: 480px) {
+    .timeline-row,
+    .timeline-row.left,
+    .timeline-row.right {
+      padding-left: 45px;
+    }
+ 
+    .timeline::before {
+      left: 15px;
+    }
+ 
+    .timeline-dot {
+      left: 15px;
+      width: 30px;
+      height: 30px;
+      font-size: 0.75rem;
+    }
+  }
+ 
+  /* Fallback for browsers without animation-timeline support */
+  @supports not (animation-timeline: view()) {
+    .timeline-label,
+    .timeline-content,
+    .timeline-dot {
+      opacity: 1;
+      transform: none;
+      animation: none;
+    }
+ 
+    .timeline-row.left .timeline-content {
+      text-align: right;
+    }
+ 
+    .timeline-row.right .timeline-content {
+      text-align: left;
+    }
+  }
+ 
+  @media (prefers-reduced-motion: reduce) {
+    .timeline-label,
+    .timeline-content,
+    .timeline-dot {
+      opacity: 1;
+      transform: none;
+      animation: none;
+    }
+  }
